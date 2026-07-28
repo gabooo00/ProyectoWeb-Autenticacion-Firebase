@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taste of Life - Vinos Seleccionados</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Catálogo de Licores - Taste of Life</h1>
+    <div class="search-wrapper">
+      <input type="text" id="searchBar" placeholder="Buscar producto...">
+      <div id="searchSuggestions" class="search-suggestions" aria-live="polite"></div>
+      <div id="productPreview" class="product-preview" aria-live="polite"></div>
+    </div>
+    <select id="filterCategory">
+      <option value="all">Todos</option>
+      <option value="vino">Vinos</option>
+      <option value="cerveza">Cervezas</option>
+      <option value="whisky">Whiskies</option>
+      <option value="ron">Rones</option>
+      <option value="aguardiente">Aguardientes</option>
+    </select>
+    <div id="cartWrapper">
+      <button id="cartToggle" type="button">🛒 Carrito (0)</button>
+      <div id="cartDropdown">
+        <div id="cartItems"></div>
+        <button id="checkoutButton" type="button">Finalizar compra</button>
+      </div>
+    </div>
+    <div id="profileWrapper">
+      <button id="profileToggle" type="button">👤 Perfil</button>
+      <div id="profileDropdown">
+        <div id="profileContent"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <!-- PORTADA  -->
+    <section class="cover-section" style="background-image: url('licores.png');">
+      <!-- Overlay para oscurecer y mejorar legibilidad del texto -->
+      <div class="cover-overlay"></div>
+
+      <!-- Fondo con líneas curvas decorativas -->
+      <div class="background-decoration">
+        <svg class="curved-lines" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+          <!-- Líneas curvas en naranja -->
+          <path d="M 0 600 Q 300 500 600 550 T 1200 600" stroke="#FF9D5C" stroke-width="3" fill="none" opacity="0.4"/>
+          <path d="M 0 650 Q 300 600 600 620 T 1200 650" stroke="#FF9D5C" stroke-width="2" fill="none" opacity="0.3"/>
+          
+          <!-- Líneas curvas en gris -->
+          <path d="M 0 200 Q 300 150 600 200 T 1200 200" stroke="#FFFFFF" stroke-width="2" fill="none" opacity="0.7"/>
+          <path d="M 0 100 Q 300 80 600 120 T 1200 100" stroke="#FFFFFF" stroke-width="2" fill="none" opacity="0.6"/>
+          
+          <!-- Curvas decorativas adicionales -->
+          <path d="M 1200 300 Q 900 250 600 300 T 0 300" stroke="#FF9D5C" stroke-width="1.5" fill="none" opacity="0.2"/>
+        </svg>
+      </div>
+
+      <!-- Contenido principal -->
+      <div class="cover-container">
+        <!-- Texto principal lado izquierdo -->
+        <div class="cover-text">
+          <h1 class="main-title">TASTE OF LIFE</h1>
+          <p class="subtitle">LA MEJOR CALIDAD DE LICORES SELECCINADOS PARA TI</p>
+          
+          <!-- Botones de acción -->
+          <div class="action-buttons">
+            <button class="btn btn-primary" id="viewCatalogBtn">VER CATÁLOGO</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECCIÓN DE AUTENTICACIÓN -->
+    <section class="auth-section" id="authSection">
+      <div class="auth-container">
+        <div class="auth-box">
+          <h2>Iniciar sesión</h2>
+          <form class="auth-form" id="authForm">
+            <div class="form-group">
+              <input type="email" id="edtemail" placeholder="Correo electrónico" required>
+            </div>
+            <div class="form-group">
+              <input type="password" id="edtpassword" placeholder="Contraseña" required>
+            </div>
+            <div class="form-actions">
+              <button type="button" id="btnsave" class="btn-auth btn-register">Registrar</button>
+              <button type="button" id="btnlogin" class="btn-auth btn-login">Login</button>
+            </div>
+            <div class="form-status">
+              <button type="button" id="btnout" class="btn-auth btn-logout">Salir</button>
+              <p id="estado"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIONES DE CATÁLOGO -->
+    <section class="promo-section">
+      <div class="promo-banner">
+        <h3>Descuentos especiales de fin de semana</h3>
+        <p>Disfruta hasta un 20% de descuento en productos seleccionados y envíos gratis en compras superiores a $350.000</p>
+        <button id="viewOffersBtn" class="hero-link">Ver ofertas</button>
+      </div>
+    </section>
+
+    <section id="featuredSection" class="featured-section">
+      <div class="section-heading">
+        <h2>Productos más vendidos y mejor calificados</h2>
+        <p>Lo que más eligen nuestros clientes.</p>
+      </div>
+      <div id="featuredProducts" class="featured-grid"></div>
+    </section>
+
+    <section id="catalogSection" class="catalog-section">
+      <div class="section-heading">
+        <h2>Catálogo completo</h2>
+        <p>Busca por nombre o filtra por categoría.</p>
+      </div>
+      <div id="productList" class="product-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Taste of Life</h3>
+        <p>Catálogo premium de licores seleccionados, con productos de calidad para disfrutar en cada ocasión.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Contacto</h3>
+        <ul>
+          <li>📍 Yopal, Casanare, Colombia</li>
+          <li>📞 +57 300 123 4567</li>
+          <li>✉️ contacto@tasteoflife.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Taste of Life. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="authentication.js"></script>
+</body>
+</html>

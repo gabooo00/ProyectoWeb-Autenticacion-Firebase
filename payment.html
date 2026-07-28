@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar compra</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="checkout-header">
+    <h1>Formalizar pago</h1>
+    <p>Completa tus datos para confirmar tu compra de forma segura.</p>
+  </header>
+
+  <main class="checkout-page">
+    <section class="checkout-summary">
+      <div class="checkout-title-row">
+        <h2>Resumen de tu compra</h2>
+        <span class="checkout-badge">Seguro</span>
+      </div>
+      <div id="summaryItems" class="summary-items"></div>
+      <div id="summaryTotal" class="summary-total"></div>
+    </section>
+
+    <section class="checkout-form-card">
+      <h2>Datos de pago</h2>
+      <form id="paymentForm" class="payment-form">
+        <div class="form-row">
+          <label>
+            Nombre completo
+            <input type="text" name="name" required placeholder="Tu nombre completo">
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required placeholder="correo@ejemplo.com">
+          </label>
+        </div>
+
+        <label>
+          Número de tarjeta
+          <input type="text" name="card" required placeholder="0000 0000 0000 0000">
+        </label>
+
+        <div class="form-row">
+          <label>
+            Mes / Año
+            <input type="text" name="expiry" required placeholder="MM/AA">
+          </label>
+          <label>
+            Código de seguridad
+            <input type="text" name="cvc" required placeholder="123">
+          </label>
+        </div>
+
+        <div class="payment-actions">
+          <button type="button" class="btn-cancel" onclick="window.location.href='alcoholproyect.html'">Cancelar compra</button>
+          <button type="submit">Confirmar pago</button>
+        </div>
+      </form>
+      <p id="paymentMessage" class="payment-message"></p>
+    </section>
+  </main>
+
+  <script>
+    const summaryItems = document.getElementById("summaryItems");
+    const summaryTotal = document.getElementById("summaryTotal");
+    const paymentMessage = document.getElementById("paymentMessage");
+    const form = document.getElementById("paymentForm");
+
+    const cart = JSON.parse(sessionStorage.getItem("checkoutCart") || "[]");
+
+    if (cart.length === 0) {
+      summaryItems.innerHTML = "<p>No hay productos en la compra.</p>";
+      summaryTotal.innerHTML = "<strong>Total:</strong><strong>$0</strong>";
+    } else {
+      let total = 0;
+      summaryItems.innerHTML = cart.map(item => {
+        total += item.price * item.quantity;
+        return `
+          <div class="cart-item">
+            <span>${item.name} x${item.quantity}</span>
+            <strong>$${item.price * item.quantity}</strong>
+          </div>
+        `;
+      }).join("");
+      summaryTotal.innerHTML = `<strong>Total:</strong><strong>$${total}</strong>`;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      
+      // Obtener datos
+      const cart = JSON.parse(sessionStorage.getItem("checkoutCart") || "[]");
+      const userEmail = sessionStorage.getItem("userEmail") || "usuario@desconocido.com";
+      
+      if (cart.length === 0) {
+        alert("No hay productos para comprar");
+        return;
+      }
+      
+      // Guardar la compra en el historial del usuario específico
+      const purchasesKey = `purchases_${userEmail}`;
+      const userPurchases = JSON.parse(localStorage.getItem(purchasesKey) || "[]");
+      userPurchases.push(...cart);
+      localStorage.setItem(purchasesKey, JSON.stringify(userPurchases));
+      
+      // Limpiar carrito
+      localStorage.setItem("cart", "[]");
+      sessionStorage.removeItem("checkoutCart");
+      sessionStorage.removeItem("userEmail");
+      
+      paymentMessage.innerHTML = `
+        <div style="text-align: center; margin-top: 1rem;">
+          <p style="font-size: 18px; margin-bottom: 1rem;">✓ ¡Pago recibido correctamente! Gracias por tu compra.</p>
+          <button type="button" class="btn-home" onclick="window.location.href='alcoholproyect.html'" style="background: linear-gradient(90deg, #111111, #2f2f2f); color: white; padding: 0.9rem 1.5rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 14px; transition: all 0.3s ease;">
+            ← Volver al inicio
+          </button>
+        </div>
+      `;
+      paymentMessage.style.color = "#2e7d32";
+      document.querySelector('.payment-actions').style.display = 'none';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
